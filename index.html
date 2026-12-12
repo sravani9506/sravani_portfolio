@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katta Sravani | CSE Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Roboto', sans-serif; line-height: 1.6; background: var(--bg-light); color: var(--text-dark); }
+        a { text-decoration: none; color: inherit; }
+
+        /* Sticky Header & Responsive Navigation */
+        header { background: var(--bg-dark); color: #fff; padding: 18px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: auto; padding: 0 20px; flex-wrap: wrap; gap: 12px; }
+        nav .logo { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 700; color: #38bdf8; }
+        nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
+        nav ul li a { color: #e2e8f0; font-weight: 500; font-size: 0.95rem; transition: 0.3s; }
+        nav ul li a:hover { color: #38bdf8; }
+
+        /* Hero Banner */
+        .hero {
+            text-align: center;
+            padding: 95px 20px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0369a1 100%);
+            color: #fff;
+        }
+        .hero .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+        .hero h1 { font-family: 'Montserrat', sans-serif; font-size: 2.8rem; margin-bottom: 14px; }
+        .hero p { font-size: 1.15rem; max-width: 680px; margin: 0 auto 30px; color: #cbd5e1; }
+        .hero-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { background: #38bdf8; color: #0f172a; padding: 12px 28px; border-radius: 30px; font-weight: 700; transition: 0.3s; }
+        .btn-primary:hover { background: #7dd3fc; transform: translateY(-2px); }
+        .btn-outline { border: 1.5px solid #94a3b8; color: #fff; padding: 12px 28px; border-radius: 30px; font-weight: 500; transition: 0.3s; }
+        .btn-outline:hover { border-color: #38bdf8; color: #38bdf8; }
+
+        /* Reusable Section Styling */
+        section { padding: 75px 20px; max-width: 1100px; margin: auto; }
+        section h2 { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 2.2rem; margin-bottom: 12px; color: var(--text-dark); }
+        .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 45px; font-size: 1rem; }
+
+        /* About Section */
+        .about { display: flex; flex-wrap: wrap; align-items: center; gap: 45px; background: var(--card-bg); padding: 40px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); border: 1px solid var(--border-color); }
+        .about img { width: 240px; height: 270px; object-fit: cover; border-radius: 16px; border: 4px solid #38bdf8; box-shadow: 0 8px 20px rgba(0,0,0,0.12); background: #fff; }
+        .about .about-text { flex: 1; min-width: 260px; }
+        .about .about-text h3 { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; margin-bottom: 14px; color: var(--accent); }
+        .about .about-text p { margin-bottom: 15px; color: var(--text-muted); }
+        .about-highlights { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+        .highlight-pill { background: #e0f2fe; color: #0369a1; padding: 6px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
+
+        /* Skills Grid */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; }
+        .skill-card { background: var(--card-bg); padding: 24px 18px; border-radius: 15px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.04); text-align: center; transition: 0.3s; }
+        .skill-card:hover { transform: translateY(-6px); border-color: #38bdf8; }
+        .skill-card h3 { margin-bottom: 8px; color: var(--text-dark); font-size: 1.1rem; }
+        .skill-card p { font-size: 0.88rem; color: var(--text-muted); }
+
+        /* Internship Timeline Card */
+        .internship-card { background: var(--card-bg); border-left: 5px solid var(--accent); padding: 30px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.05); border-top: 1px solid var(--border-color); border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+        .internship-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+        .internship-header h3 { font-family: 'Montserrat', sans-serif; font-size: 1.3rem; color: var(--text-dark); }
+        .internship-date { background: #e0f2fe; color: #0369a1; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        .internship-org { font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+        .internship-card ul { padding-left: 20px; color: var(--text-muted); }
+        .internship-card ul li { margin-bottom: 8px; }
+
+        /* Verified Certificates Grid */
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 25px; }
+        .cert-card { background: var(--card-bg); border-radius: 15px; padding: 26px; border: 1px solid var(--border-color); box-shadow: 0 6px 20px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s; }
+        .cert-card:hover { transform: translateY(-6px); box-shadow: 0 12px 25px rgba(0,0,0,0.09); }
+        .cert-tag { display: inline-block; background: #dcfce7; color: #166534; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; width: fit-content; }
+        .cert-card h3 { font-family: 'Montserrat', sans-serif; font-size: 1.15rem; margin-bottom: 8px; color: var(--text-dark); }
+        .cert-issuer { font-weight: 600; color: var(--accent); font-size: 0.92rem; margin-bottom: 10px; }
+        .cert-meta { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.5; }
+        .cert-link { display: inline-block; text-align: center; background: var(--bg-dark); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 0.88rem; font-weight: 500; transition: 0.3s; }
+        .cert-link:hover { background: var(--accent); }
+
+        /* Projects Grid */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 25px; }
+        .project-card { background: var(--card-bg); border-radius: 15px; padding: 26px; border: 1px solid var(--border-color); box-shadow: 0 6px 20px rgba(0,0,0,0.05); transition: 0.3s; }
+        .project-card:hover { transform: translateY(-6px); }
+        .project-card h3 { font-family: 'Montserrat', sans-serif; margin-bottom: 10px; color: var(--text-dark); font-size: 1.15rem; }
+        .project-card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px; }
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tech-tags span { background: #f1f5f9; color: #334155; font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+
+        /* Contact Section */
+        .contact-box { background: var(--card-bg); padding: 40px; border-radius: 20px; border: 1px solid var(--border-color); max-width: 650px; margin: auto; box-shadow: 0 8px 25px rgba(0,0,0,0.05); }
+        .contact-info { text-align: center; margin-bottom: 25px; }
+        .contact-info p { margin: 6px 0; color: var(--text-muted); }
+        .contact-info a { color: var(--accent); font-weight: 600; }
+        .contact-box form { display: flex; flex-direction: column; gap: 16px; }
+        .contact-box input, .contact-box textarea { padding: 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 0.95rem; }
+        .contact-box input:focus, .contact-box textarea:focus { outline: none; border-color: var(--accent); }
+        .contact-box button { padding: 14px; border: none; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+        .contact-box button:hover { background: var(--accent-hover); }
+
+        footer { background: var(--bg-dark); color: #cbd5e1; text-align: center; padding: 28px 20px; font-size: 0.9rem; margin-top: 40px; }
+
+        /* Responsive Mobile Adjustments */
+        @media (max-width: 768px) {
+            nav { justify-content: center; text-align: center; }
+            .hero h1 { font-size: 2.1rem; }
+            .about { flex-direction: column; text-align: center; padding: 28px 20px; }
+            .about img { margin: auto; }
+            .about-highlights { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Katta Sravani</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#internship">Internship</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" style="max-width: 100%;">
+        <div class="badge">3rd Year B.Tech CSE • VIT-AP University</div>
+        <h1>Hello, I'm Katta Sravani</h1>
+        <p>Computer Science &amp; Engineering undergraduate passionate about Java Development, Python Data Analysis, Cybersecurity, and Responsive Web Design.</p>
+        <div class="hero-btns">
+            <a href="#certificates" class="btn-primary">View Certificates</a>
+            <a href="#contact" class="btn-outline">Contact Me</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p class="section-sub">Academic background and technical focus</p>
+        <div class="about">
+            <!-- Matches "PHOTO .jpeg" in the same folder -->
+            <img src="PHOTO%20.jpeg" alt="Katta Sravani Photo">
+            <div class="about-text">
+                <h3>B.Tech in Computer Science &amp; Engineering (3rd Year)</h3>
+                <p>I am <strong>Katta Sravani</strong> (Roll No: <strong>24BCE8430</strong>), currently pursuing my 3rd Year B.Tech in Computer Science and Engineering at <strong>VIT-AP University</strong>.</p>
+                <p>I have completed a summer internship in <strong>Data Analysis Using Python</strong> with APSSDC and earned national NPTEL Elite certifications from <strong>IIT Kharagpur</strong> and <strong>IIT Madras</strong> in Java Programming and Cybersecurity.</p>
+                <div class="about-highlights">
+                    <span class="highlight-pill">VIT-AP University</span>
+                    <span class="highlight-pill">APSSDC Summer Intern</span>
+                    <span class="highlight-pill">NPTEL Elite Certified</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <p class="section-sub">Core programming languages, analytics tools, and web technologies</p>
+        <div class="skills-grid">
+            <div class="skill-card"><h3>Java</h3><p>OOP, Collections &amp; Core Application Logic (NPTEL Elite)</p></div>
+            <div class="skill-card"><h3>Python</h3><p>Pandas, NumPy, Data Cleaning &amp; Exploratory Analysis</p></div>
+            <div class="skill-card"><h3>HTML5 &amp; CSS3</h3><p>Semantic Markup, Flexbox, Grid &amp; Responsive Design</p></div>
+            <div class="skill-card"><h3>Cybersecurity</h3><p>Network Security, Cryptography &amp; Privacy Fundamentals</p></div>
+            <div class="skill-card"><h3>Data Analytics</h3><p>Statistical Trends, Visualization &amp; Insights</p></div>
+        </div>
+    </section>
+
+    <section id="internship">
+        <h2>Internship Experience</h2>
+        <p class="section-sub">Industry training and practical data analysis experience</p>
+        <div class="internship-card">
+            <div class="internship-header">
+                <h3>Data Analysis Using Python — Summer Intern</h3>
+                <span class="internship-date">15 May 2026 – 14 Jul 2026</span>
+            </div>
+            <div class="internship-org">Andhra Pradesh State Skill Development Corporation (APSSDC) • Govt. of Andhra Pradesh</div>
+            <ul>
+                <li>Completed the APSSDC Summer Online Internship (Batch-2) focused on Python-based data workflows.</li>
+                <li>Performed data cleaning, preprocessing, exploratory data analysis (EDA), and trend visualization on structured datasets.</li>
+                <li>Verified Certificate ID: <strong>APSSDC/SIP/2026-27/34718</strong>.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="certificates">
+        <h2>Verified Certifications</h2>
+        <p class="section-sub">Official credentials from IIT Kharagpur, IIT Madras, and APSSDC</p>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <div>
+                    <span class="cert-tag">NPTEL ELITE • 75% Score</span>
+                    <h3>Programming in Java</h3>
+                    <div class="cert-issuer">IIT Kharagpur (MoE, Govt. of India)</div>
+                    <p class="cert-meta">12-Week Course (Jan–Apr 2026) • 4 Credits<br>Roll No: NPTEL26CS36S868102102</p>
+                </div>
+                <a href="NPTEL26Java.pdf" target="_blank" class="cert-link">View Certificate (PDF)</a>
+            </div>
+
+            <div class="cert-card">
+                <div>
+                    <span class="cert-tag">NPTEL ELITE • 67% Score</span>
+                    <h3>Cyber Security and Privacy</h3>
+                    <div class="cert-issuer">IIT Madras (MoE, Govt. of India)</div>
+                    <p class="cert-meta">12-Week Course (Jul–Oct 2026) • 4 Credits<br>Roll No: NPTEL26CS144S1253400178</p>
+                </div>
+                <a href="NPTEL26Cybersecurity.pdf" target="_blank" class="cert-link">View Certificate (PDF)</a>
+            </div>
+
+            <div class="cert-card">
+                <div>
+                    <span class="cert-tag">GOVT. OF AP INTERNSHIP</span>
+                    <h3>Data Analysis Using Python</h3>
+                    <div class="cert-issuer">APSSDC • Skill AP</div>
+                    <p class="cert-meta">Completed 14-Jul-2026 • VIT-AP University<br>Cert No: APSSDC/SIP/2026-27/34718</p>
+                </div>
+                <a href="result_34718_1785423493763_951619.pdf" target="_blank" class="cert-link">View Certificate (PDF)</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Academic &amp; Technical Projects</h2>
+        <p class="section-sub">Hands-on engineering and data analytics projects</p>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>Data Analysis &amp; Trend Insights</h3>
+                <p>Analyzed real-world statistical datasets using Python to clean missing records, uncover patterns, and generate visual reports during the APSSDC internship.</p>
+                <div class="tech-tags"><span>Python</span><span>Pandas</span><span>Data Visualization</span></div>
+            </div>
+            <div class="project-card">
+                <h3>Water Resource Optimization Model</h3>
+                <p>Developed an algorithmic solution to evaluate usage metrics and optimize resource distribution efficiency.</p>
+                <div class="tech-tags"><span>Java</span><span>Algorithms</span><span>Problem Solving</span></div>
+            </div>
+            <div class="project-card">
+                <h3>Responsive Personal Portfolio</h3>
+                <p>Designed and deployed a mobile-first personal portfolio website using semantic HTML5 and modern CSS3 Grid/Flexbox principles.</p>
+                <div class="tech-tags"><span>HTML5</span><span>CSS3</span><span>Responsive Design</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <p class="section-sub">Reach out for internships, projects, or academic collaboration</p>
+        <div class="contact-box">
+            <div class="contact-info">
+                <p><strong>Katta Sravani</strong> — 3rd Year B.Tech CSE, VIT-AP University</p>
+                <p>Email: <a href="mailto:sravani.katta@example.com">sravani.katta@example.com</a></p>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been noted.');">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="4" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Katta Sravani • B.Tech CSE, VIT-AP University • Built with Semantic HTML5 &amp; CSS3
+    </footer>
+
+</body>
+</html>
